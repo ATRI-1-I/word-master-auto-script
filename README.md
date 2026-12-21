@@ -1,5 +1,10 @@
 # 词达人全自动脚本（桌面应用版）
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/ATRI-1-I/word-master-auto-script?style=flat)](https://github.com/ATRI-1-I/word-master-auto-script/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/ATRI-1-I/word-master-auto-script?style=flat)](https://github.com/ATRI-1-I/word-master-auto-script/forks)
+[![GitHub issues](https://img.shields.io/github/issues/ATRI-1-I/word-master-auto-script?style=flat)](https://github.com/ATRI-1-I/word-master-auto-script/issues)
+
 一个用于学习研究的桌面应用。Windows 用户可直接双击 `词达人全自动脚本.exe`。
 
 ## 使用
