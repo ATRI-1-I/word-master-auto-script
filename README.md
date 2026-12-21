@@ -38,17 +38,17 @@
 4. 按需要设置答题策略、答题间隔和自己的模型接口；可先测试模型配置。
 5. 在运行记录中回看任务执行情况和关键数据。
 
-## 使用与隐私
+## Usage, Privacy & Risk
 
-- 仅在本人账户及合法授权范围内使用。
-- 请遵守词达人及相关服务的规则；本项目不承诺接单、收益或特定答题结果。
-- `settings.ini` 默认不包含账户凭据；请勿提交 Cookie、令牌、API 密钥或个人账号数据。
-- 本项目仅供学习研究，不代表第三方平台的授权或背书。
+- Use only accounts you own or are authorized to use, and follow the terms of service of the platform and any applicable laws.
+- This tool automates interactions with a third-party service. Such automation may violate that service's rules and could result in rate limits, account restrictions, suspension, or termination. During my testing, I did not encounter significant issues; this is only my experience, not a guarantee. Use at your own risk.
+- `settings.ini` is shipped without account credentials. Do not commit cookies, tokens, API keys, browser data, or other personal information.
+- This project is for learning and research only. It is not affiliated with or endorsed by the third-party platform, and makes no promises of task acceptance, income, or specific results.
 
-## 第三方组件
+## Third-Party Components
 
-详见 [`第三方声明.txt`](第三方声明.txt) 及 `_internal` 目录中各组件附带的许可证。
+See [`第三方声明.txt`](第三方声明.txt) and the licenses included with components in the `_internal` directory.
 
-## 许可证
+## License
 
-本项目采用 [MIT + NO CLAUDE License（MITNC-1.0）](LICENSE)。
+This project is licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE).
