@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+data/
+*.log
+*.pem
+*.key
+settings.ini.local

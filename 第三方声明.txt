@@ -1,0 +1,32 @@
+第三方组件声明
+========================================
+
+本软件（词达人全自动脚本）使用了以下第三方开源组件。
+各组件的完整协议文本随程序打包在 _internal 目录下对应组件的 *.dist-info/licenses 或 LICENSE 文件中。
+
+┌────────────────┬──────────────────┬──────────────────────────────┐
+│ 组件           │ 协议             │ 版权 / 说明                  │
+├────────────────┼──────────────────┼──────────────────────────────┤
+│ Flask          │ BSD-3-Clause     │ Pallets Projects             │
+│ Werkzeug       │ BSD-3-Clause     │ Pallets Projects             │
+│ Jinja2         │ BSD-3-Clause     │ Pallets Projects             │
+│ click          │ BSD-3-Clause     │ Pallets Projects             │
+│ itsdangerous   │ BSD-3-Clause     │ Pallets Projects             │
+│ markupsafe     │ BSD-3-Clause     │ Pallets Projects             │
+│ requests       │ Apache-2.0       │ Kenneth Reitz                │
+│ pywebview      │ BSD-3-Clause     │ Roman Sirokov                │
+│ cryptography   │ Apache-2.0 / BSD │ cryptography contributors    │
+│ qrcode         │ BSD              │ Lincoln Loop / Kazuhiko Arase│
+│ mitmproxy      │ MIT              │ Copyright (c) 2013 Aldo Cortesi
+│                                  │ 及 mitmproxy 贡献者            │
+│ numpy          │ BSD-3-Clause     │ NumPy Developers（部分依赖带入）│
+│ h2 / hyperframe│ MIT              │ Python Hyperlink 项目         │
+│ pyinstaller    │ GPL-2.0-with-    │ 仅用于打包，运行时库遵循各自   │
+│                │ exception / MIT  │ 组件协议                      │
+└────────────────┴──────────────────┴──────────────────────────────┘
+
+说明：
+1. 本软件自身采用 MITNC-1.0（MIT + NO CLAUDE）协议，详见 LICENSE 文件。
+2. 上述第三方组件按其各自协议授权使用；本软件的 MITNC-1.0 不改变这些组件的原始协议。
+3. 完整第三方协议文本见 _internal 目录中各组件的 dist-info/licenses 文件夹。
+4. mitmproxy 用于「从电脑微信取」抓包功能，随程序附带，遵循 MIT 协议。

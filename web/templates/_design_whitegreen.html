@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>白绿磨砂玻璃 · 设计稿</title>
+<style>
+/* ════════════════════════════════════════════
+   第 1 点：配色系统（白 + 绿，浅色）
+   ════════════════════════════════════════════ */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  /* 底色：极浅的绿灰白，不是纯白——纯白上玻璃看不出来 */
+  --bg:#eef4f0;
+  --bg2:#e4ede8;
+  /* 墨色：深墨绿，不用纯黑 */
+  --ink:#0f2419;
+  --ink2:#3d5a4b;
+  --ink3:#6d877a;
+  --ink4:#9db0a5;
+  /* 绿：主色 + 浅中深四档 */
+  --g:#1f9d5d;
+  --g-deep:#127a44;
+  --g-dark:#0b5a31;
+  --g-soft:#5fc48e;
+  --g-mint:#b9ecd0;
+  --g-wash:rgba(31,157,93,.10);
+  --g-wash2:rgba(31,157,93,.06);
+  /* 语义色 */
+  --amber:#d98a1e;--red:#d64545;--violet:#7b6cd9;
+  /* 字体 */
+  --body:"SF Pro Text","PingFang SC","Microsoft YaHei",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --display:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
+  --mono:"SF Mono",Consolas,Menlo,monospace;
+  /* 字号 */
+  --t-micro:11px;--t-mini:12px;--t-small:13px;--t-regular:15px;--t-large:17px;--t-title:20px;
+  /* 圆角 */
+  --r-s:8px;--r-m:12px;--r-l:18px;--r-xl:26px;--r-pill:999px;
+  /* 间距 4px 栅格 */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;--s10:40px;--s16:64px;
+  /* 缓动 */
+  --ease:cubic-bezier(.23,1,.32,1);
+  --ease-out:cubic-bezier(.19,1,.22,1);
+
+  /* ══ 磨砂玻璃参数（教程实测值）══
+     blur 12-25px 是生产甜区：Apple nav 20px、Resend 25px、Framer 10px
+     saturate 160% 防止背后颜色发灰——只 blur 会发脏 */
+  --blur:saturate(160%) blur(20px);
+  --glass-fill:linear-gradient(155deg,rgba(255,255,255,.78),rgba(255,255,255,.52) 46%,rgba(240,252,246,.6));
+  --glass-fill-strong:linear-gradient(155deg,rgba(255,255,255,.9),rgba(255,255,255,.7) 46%,rgba(244,253,248,.78));
+  /* 1px 亮边：高对比模式下透明会被剥离，这是唯一可见边缘，属于可访问性功能 */
+  --glass-edge:linear-gradient(150deg,rgba(255,255,255,1),rgba(255,255,255,.35) 34%,rgba(31,157,93,.14) 64%,rgba(255,255,255,.8));
+  /* 内发光：顶部高光 + 底部内阴影 + 极淡内雾，做出玻璃厚度 */
+  --glass-inner:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(31,157,93,.07),inset 0 0 28px rgba(255,255,255,.5);
+  /* 外阴影：浅色主题用绿调阴影，不用黑 */
+  --glass-shadow:0 1px 2px rgba(15,36,25,.05),0 8px 24px -6px rgba(15,36,25,.10),0 22px 48px -16px rgba(31,157,93,.12);
+  --glass-shadow-hi:0 2px 4px rgba(15,36,25,.07),0 14px 34px -8px rgba(15,36,25,.14),0 30px 60px -18px rgba(31,157,93,.2);
+}
+
+html,body{min-height:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);font-size:var(--t-regular);line-height:1.6;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px;border-radius:var(--r-s)}
+::selection{background:var(--g-mint);color:var(--ink)}
+button{font:inherit;color:inherit}
+
+/* ════════════════════════════════════════════
+   第 2 点：背景光斑层
+   教程第一个坑：玻璃需要"繁忙"的背景。纯色底上 blur 无效，
+   面板只会发灰。所以铺三层缓慢漂移的绿/白/薄荷光斑。
+   ════════════════════════════════════════════ */
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:var(--bg)}
+.aurora i{position:absolute;border-radius:50%;filter:blur(70px);will-change:transform}
+.aurora i:nth-child(1){width:52vw;height:52vw;left:-14vw;top:-18vw;background:radial-gradient(circle,rgba(31,157,93,.26),transparent 68%);animation:drift1 26s ease-in-out infinite alternate}
+.aurora i:nth-child(2){width:46vw;height:46vw;right:-12vw;top:4vw;background:radial-gradient(circle,rgba(95,196,142,.30),transparent 66%);animation:drift2 30s ease-in-out infinite alternate}
+.aurora i:nth-child(3){width:56vw;height:56vw;left:18vw;bottom:-24vw;background:radial-gradient(circle,rgba(185,236,208,.55),transparent 68%);animation:drift3 34s ease-in-out infinite alternate}
+.aurora i:nth-child(4){width:30vw;height:30vw;right:22vw;bottom:8vw;background:radial-gradient(circle,rgba(255,255,255,.9),transparent 62%);animation:drift1 22s ease-in-out infinite alternate-reverse}
+@keyframes drift1{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(6%,5%,0) scale(1.1)}}
+@keyframes drift2{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-7%,6%,0) scale(1.08)}}
+@keyframes drift3{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(5%,-6%,0) scale(1.12)}}
+
+/* ════════════════════════════════════════════
+   第 3 点：磨砂玻璃层
+   四个属性：backdrop-filter + 半透明填充 + 1px 亮边 + 内发光
+   降级：不支持 backdrop-filter 时给不透明面板（教程要求）
+   ════════════════════════════════════════════ */
+.glass{position:relative;isolation:isolate;
+  background:var(--glass-fill);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  box-shadow:var(--glass-inner),var(--glass-shadow)}
+/* 1px 渐变亮边：mask-composite 挖空中间，只留边框 */
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;z-index:2;pointer-events:none;
+  background:var(--glass-edge);
+  -webkit-mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);
+  mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);
+  -webkit-mask-composite:xor;mask-composite:exclude}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .glass{background:rgba(255,255,255,.94)}
+}
+
+/* ════════════════════════════════════════════
+   第 4 点：鼠标光效
+   教程做法：伪元素 + radial-gradient，中心读 --x/--y，
+   pointerleave 时重置回 50% 让它优雅淡出。
+   ════════════════════════════════════════════ */
+.spot{position:relative}
+.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;
+  background:radial-gradient(380px circle at var(--x,50%) var(--y,50%),
+    rgba(31,157,93,.16) 0,rgba(95,196,142,.08) 42%,rgba(255,255,255,0) 70%);
+  opacity:0;transition:opacity .5s var(--ease)}
+.spot.lit::after{opacity:1}
+/* 边框上的光：让玻璃边缘跟着亮起来，这是"高级"的关键 */
+.spot::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;z-index:3;pointer-events:none;
+  background:radial-gradient(260px circle at var(--x,50%) var(--y,50%),rgba(31,157,93,.75),rgba(95,196,142,.3) 40%,transparent 72%);
+  -webkit-mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);
+  mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:0;transition:opacity .5s var(--ease)}
+.spot.lit::before{opacity:1}
+
+/* ════════════════════════════════════════════
+   第 5 点：布局
+   ════════════════════════════════════════════ */
+.page{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:var(--s6) var(--s6) var(--s16)}
+
+/* 顶栏 */
+.nav{display:flex;align-items:center;gap:var(--s5);padding:var(--s3) var(--s5);border-radius:var(--r-pill);margin-bottom:var(--s8)}
+.nav .logo{display:flex;align-items:center;gap:var(--s2);font-family:var(--display);font-size:var(--t-large);font-weight:600;letter-spacing:-.2px}
+.nav .logo .mk{width:28px;height:28px;border-radius:var(--r-s);display:grid;place-items:center;
+  background:linear-gradient(140deg,var(--g-soft),var(--g) 55%,var(--g-deep));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 10px -3px rgba(31,157,93,.5)}
+.nav .logo .mk svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2.2}
+.nav .logo em{font-style:normal;color:var(--g)}
+.nav .links{display:flex;gap:var(--s1);margin-left:var(--s4)}
+.nav .lk{font-size:var(--t-small);padding:6px var(--s3);border-radius:var(--r-pill);border:none;background:none;color:var(--ink2);cursor:pointer;
+  transition:background .25s var(--ease),color .25s var(--ease)}
+.nav .lk:hover{background:var(--g-wash2);color:var(--g-deep)}
+.nav .lk.on{background:var(--g-wash);color:var(--g-deep);font-weight:600}
+.nav .sp{margin-left:auto}
+.nav .who{display:flex;align-items:center;gap:6px;font-size:var(--t-mini);color:var(--ink2);padding:5px var(--s3);border-radius:var(--r-pill);background:rgba(255,255,255,.6);border:1px solid rgba(31,157,93,.14)}
+.nav .who .dot{width:7px;height:7px;border-radius:50%;background:var(--g);box-shadow:0 0 0 3px var(--g-wash)}
+
+/* 页头 */
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s6);margin-bottom:var(--s6);flex-wrap:wrap}
+.head h1{font-family:var(--display);font-weight:600;font-size:38px;line-height:1.12;letter-spacing:-1px}
+.head h1 em{font-style:normal;
+  background:linear-gradient(120deg,var(--g-dark) 0%,var(--g) 45%,var(--g-soft) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.head .lede{font-size:var(--t-small);color:var(--ink3);margin-top:var(--s2)}
+.head .acts{display:flex;gap:var(--s2)}
+
+/* 按钮 */
+.btn{font-size:var(--t-small);font-weight:600;padding:9px var(--s4);border-radius:var(--r-pill);border:1px solid transparent;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .25s var(--ease),border-color .25s var(--ease),color .25s var(--ease)}
+.btn:active{transform:translateY(.5px) scale(.975)}
+.btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;flex:none}
+.btn-pri{color:#fff;background:linear-gradient(150deg,var(--g-soft) 0%,var(--g) 48%,var(--g-deep) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.12),0 6px 16px -4px rgba(31,157,93,.5),0 2px 4px rgba(18,122,68,.3)}
+.btn-pri:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(0,0,0,.12),0 10px 22px -5px rgba(31,157,93,.6),0 3px 6px rgba(18,122,68,.35)}
+.btn-glass{color:var(--g-deep);background:rgba(255,255,255,.72);border-color:rgba(31,157,93,.2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 6px -2px rgba(15,36,25,.1)}
+.btn-glass:hover{background:#fff;border-color:rgba(31,157,93,.34);transform:translateY(-1px);box-shadow:inset 0 1px 0 #fff,0 6px 14px -4px rgba(15,36,25,.14)}
+.btn-gho{color:var(--ink2);background:transparent;border-color:transparent}
+.btn-gho:hover{background:var(--g-wash2);color:var(--g-deep)}
+.btn-dan{color:var(--red);background:rgba(255,255,255,.6);border-color:rgba(214,69,69,.22)}
+.btn-dan:hover{background:rgba(214,69,69,.08)}
+.btn-lg{padding:12px var(--s5);font-size:var(--t-regular)}
+.btn-sm{padding:5px var(--s3);font-size:var(--t-mini)}
+
+/* 指标卡 */
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3);margin-bottom:var(--s6)}
+.metric{border-radius:var(--r-l);padding:var(--s5);overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.metric:hover{transform:translateY(-2px);box-shadow:var(--glass-inner),var(--glass-shadow-hi)}
+.metric .v{font-family:var(--display);font-size:30px;font-weight:600;line-height:1;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
+.metric .k{font-size:var(--t-micro);color:var(--ink3);margin-top:var(--s2)}
+.metric.hot .v{background:linear-gradient(120deg,var(--g-dark),var(--g) 60%,var(--g-soft));
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+
+/* 筛选条 */
+.filters{display:flex;align-items:center;gap:var(--s2);margin-bottom:var(--s3);flex-wrap:wrap}
+.seg{display:inline-flex;padding:3px;border-radius:var(--r-pill);gap:2px}
+.seg button{font-size:var(--t-mini);font-weight:500;padding:5px var(--s3);border:none;background:none;color:var(--ink3);border-radius:var(--r-pill);cursor:pointer;
+  transition:background .25s var(--ease),color .25s var(--ease),box-shadow .25s var(--ease)}
+.seg button:hover{color:var(--g-deep)}
+.seg button.on{background:#fff;color:var(--g-deep);font-weight:600;box-shadow:0 1px 3px rgba(15,36,25,.12),inset 0 1px 0 #fff}
+.filters .sp{margin-left:auto}
+.filters .n{font-size:var(--t-mini);color:var(--ink3);font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* 任务表 */
+.tasks{border-radius:var(--r-xl);overflow:hidden}
+.thead{display:grid;grid-template-columns:30px minmax(0,1fr) 150px 76px 86px 190px;gap:var(--s3);
+  padding:var(--s3) var(--s5);font-size:var(--t-micro);color:var(--ink3);border-bottom:1px solid rgba(31,157,93,.1)}
+.thead .r{text-align:right}
+.trow{display:grid;grid-template-columns:30px minmax(0,1fr) 150px 76px 86px 190px;align-items:center;gap:var(--s3);
+  padding:var(--s3) var(--s5);border-bottom:1px solid rgba(31,157,93,.07);position:relative;
+  transition:background .25s var(--ease),transform .25s var(--ease)}
+.trow:last-child{border-bottom:none}
+.trow:hover{background:rgba(255,255,255,.5)}
+.trow.run{background:linear-gradient(90deg,rgba(31,157,93,.10),rgba(31,157,93,.02) 60%)}
+.trow.run::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--g-soft),var(--g))}
+.trow .idx{font-family:var(--mono);font-size:var(--t-micro);color:var(--ink4);font-variant-numeric:tabular-nums}
+.trow .name{min-width:0;display:flex;align-items:center;gap:var(--s2)}
+.trow .name .nm{font-size:var(--t-small);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trow .name .tag{font-size:10px;color:var(--g-deep);background:var(--g-wash);border-radius:var(--r-s);padding:1px 6px;flex:none;font-weight:600}
+.trow .prog{display:flex;align-items:center;gap:var(--s2)}
+.trow .bar{flex:1;height:6px;border-radius:3px;background:rgba(31,157,93,.12);overflow:hidden}
+.trow .bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--g-soft),var(--g));transition:width .6s var(--ease)}
+.trow .pct{font-family:var(--mono);font-size:var(--t-micro);color:var(--ink2);font-variant-numeric:tabular-nums;width:34px;text-align:right}
+.trow .sc{font-family:var(--mono);font-size:var(--t-mini);font-variant-numeric:tabular-nums;color:var(--ink2);text-align:right}
+.trow .sc.full{color:var(--g-deep);font-weight:700}
+.trow .st{font-size:var(--t-micro);padding:3px 10px;border-radius:var(--r-pill);white-space:nowrap;justify-self:start;font-weight:600;
+  color:var(--ink3);background:rgba(255,255,255,.7);border:1px solid rgba(15,36,25,.1)}
+.trow .st.go{color:var(--g-deep);background:var(--g-wash);border-color:rgba(31,157,93,.3)}
+.trow .st.done{color:var(--amber);background:rgba(217,138,30,.1);border-color:rgba(217,138,30,.25)}
+.trow .ops{display:flex;gap:6px;opacity:.7;transition:opacity .25s var(--ease)}
+.trow:hover .ops,.trow.run .ops{opacity:1}
+
+/* 卡片 */
+.card{border-radius:var(--r-xl);overflow:hidden;margin-bottom:var(--s5)}
+.card-head{padding:var(--s4) var(--s5);border-bottom:1px solid rgba(31,157,93,.1);display:flex;align-items:center;justify-content:space-between}
+.card-head h3{font-size:var(--t-small);font-weight:700}
+.card-head .hint{font-size:var(--t-micro);color:var(--ink3)}
+.card-body{padding:var(--s5)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:var(--s4)}
+.f{display:flex;flex-direction:column;gap:6px}.f.wide{grid-column:1/-1}
+.f label{font-size:var(--t-mini);color:var(--ink2);font-weight:600}
+.f input{font-family:var(--mono);font-size:var(--t-small);color:var(--ink);background:rgba(255,255,255,.8);border:1px solid rgba(31,157,93,.18);border-radius:var(--r-m);padding:10px var(--s3);outline:none;width:100%;
+  transition:border-color .25s var(--ease),box-shadow .25s var(--ease),background .25s var(--ease)}
+.f input::placeholder{color:var(--ink4)}
+.f input:focus{background:#fff;border-color:var(--g);box-shadow:0 0 0 4px var(--g-wash)}
+.f small{font-size:var(--t-micro);color:var(--ink3);line-height:1.5}
+.tabs{display:flex;gap:var(--s1);margin-bottom:var(--s4)}
+.tab{font-size:var(--t-small);padding:6px var(--s4);border-radius:var(--r-pill);border:none;background:none;color:var(--ink3);cursor:pointer;font-weight:500;
+  transition:background .25s var(--ease),color .25s var(--ease)}
+.tab:hover{background:var(--g-wash2);color:var(--g-deep)}
+.tab.on{background:var(--g-wash);color:var(--g-deep);font-weight:700}
+.pane{display:none}.pane.on{display:block;animation:paneIn .4s var(--ease) both}
+@keyframes paneIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* 弹窗 */
+.mask{position:fixed;inset:0;z-index:99;background:rgba(15,36,25,.34);
+  -webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%);
+  display:flex;align-items:center;justify-content:center;padding:var(--s5);animation:fade .3s var(--ease)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{border-radius:var(--r-xl);padding:var(--s6);max-width:440px;width:100%;text-align:center;animation:sheetIn .5s var(--ease-out) both}
+@keyframes sheetIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.sheet h3{font-family:var(--display);font-size:var(--t-title);font-weight:600;margin-bottom:var(--s4)}
+.sheet img{width:190px;height:190px;display:block;margin:0 auto var(--s3);border-radius:var(--r-m);background:#fff;padding:6px;border:1px solid rgba(31,157,93,.16)}
+.sheet p{font-size:var(--t-small);color:var(--ink3);margin-bottom:var(--s3)}
+.sheet-acts{display:flex;gap:var(--s2);justify-content:center;flex-wrap:wrap;margin-top:var(--s3)}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:var(--s8);transform:translate(-50%,16px);border-radius:var(--r-pill);padding:10px var(--s5);font-size:var(--t-small);font-weight:600;
+  opacity:0;pointer-events:none;transition:opacity .3s var(--ease),transform .3s var(--ease-out);z-index:120;color:var(--g-deep)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 进场编排：整页只做一次，错峰 60ms */
+.rise{animation:rise .6s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}.d4{animation-delay:240ms}
+
+.empty{padding:var(--s16) var(--s4);text-align:center;color:var(--ink3);font-size:var(--t-small)}
+.empty b{display:block;color:var(--ink2);font-size:var(--t-regular);margin-bottom:var(--s1)}
+
+@media(max-width:900px){
+  .page{padding:var(--s5) var(--s4)}
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .head h1{font-size:30px}
+  .thead{display:none}
+  .trow{grid-template-columns:minmax(0,1fr) auto;gap:var(--s2)}
+  .trow .idx,.trow .prog,.trow .sc{display:none}
+  .trow .ops{grid-column:1/-1;opacity:1}
+  .nav{flex-wrap:wrap;border-radius:var(--r-l)}
+  .nav .links{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-delay:0s !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .rise,.pane.on,.sheet,.aurora i{animation:none !important}
+}
+</style>
+</head>
+<body>
+<!-- 背景光斑：玻璃背后必须有内容可折射 -->
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<div class="page">
+  <!-- 顶栏 -->
+  <nav class="nav glass spot rise">
+    <div class="logo"><span class="mk"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>词达人<em>YG</em></div>
+    <div class="links">
+      <button class="lk on">任务清单</button>
+      <button class="lk">运行记录</button>
+      <button class="lk">设置</button>
+    </div>
+    <span class="sp"></span>
+    <span class="who"><span class="dot"></span>已登录 · 刘佳晨</span>
+  </nav>
+
+  <!-- 页头 -->
+  <header class="head rise d1">
+    <div><h1>今日<em>任务</em></h1><div class="lede">没满分的任务自动做完，做满就停</div></div>
+    <div class="acts">
+      <button class="btn btn-pri btn-lg"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>全部开始做</button>
+      <button class="btn btn-glass btn-lg">刷新清单</button>
+    </div>
+  </header>
+
+  <!-- 指标 -->
+  <section class="metrics rise d2">
+    <div class="metric glass spot hot"><div class="v">3</div><div class="k">正在做</div></div>
+    <div class="metric glass spot"><div class="v">16</div><div class="k">已满分</div></div>
+    <div class="metric glass spot"><div class="v">28</div><div class="k">任务总数</div></div>
+    <div class="metric glass spot"><div class="v" style="font-size:17px;letter-spacing:0">hy4flash</div><div class="k">答题模型</div></div>
+  </section>
+
+  <!-- 筛选 + 任务表 -->
+  <div class="filters rise d3">
+    <div class="seg glass"><button class="on">全部</button><button>没满分</button><button>正在做</button><button>已满分</button></div>
+    <button class="btn btn-gho">全部停下</button>
+    <span class="sp"></span><span class="n">28 个 / 共 28 个</span>
+  </div>
+
+  <section class="tasks glass rise d4">
+    <div class="thead"><div>#</div><div>任务</div><div>进度</div><div class="r">分数</div><div>状态</div><div></div></div>
+    <div class="trow spot run">
+      <div class="idx">01</div>
+      <div class="name"><span class="nm">CET4（第二版）List 21</span><span class="tag">班级</span></div>
+      <div class="prog"><div class="bar"><i style="width:64%"></i></div><span class="pct">64%</span></div>
+      <div class="sc">82</div>
+      <div class="st go">正在做</div>
+      <div class="ops"><button class="btn btn-glass btn-sm">做一遍</button><button class="btn btn-pri btn-sm">做到满分</button><button class="btn btn-gho btn-sm">记录</button></div>
+    </div>
+    <div class="trow spot">
+      <div class="idx">02</div>
+      <div class="name"><span class="nm">CET4（第二版）List 22</span><span class="tag">班级</span></div>
+      <div class="prog"><div class="bar"><i style="width:100%"></i></div><span class="pct">100%</span></div>
+      <div class="sc full">100</div>
+      <div class="st done">已满分</div>
+      <div class="ops"><button class="btn btn-glass btn-sm">做一遍</button><button class="btn btn-pri btn-sm">做到满分</button><button class="btn btn-gho btn-sm">记录</button></div>
+    </div>
+    <div class="trow spot">
+      <div class="idx">03</div>
+      <div class="name"><span class="nm">01 复兴</span><span class="tag">班级</span></div>
+      <div class="prog"><div class="bar"><i style="width:0%"></i></div><span class="pct">0%</span></div>
+      <div class="sc">—</div>
+      <div class="st">可以做</div>
+      <div class="ops"><button class="btn btn-glass btn-sm">做一遍</button><button class="btn btn-pri btn-sm">做到满分</button><button class="btn btn-gho btn-sm">记录</button></div>
+    </div>
+    <div class="trow spot">
+      <div class="idx">04</div>
+      <div class="name"><span class="nm">CET4（第二版）List 23</span><span class="tag">班级</span></div>
+      <div class="prog"><div class="bar"><i style="width:0%"></i></div><span class="pct">0%</span></div>
+      <div class="sc">—</div>
+      <div class="st">已截止</div>
+      <div class="ops"></div>
+    </div>
+  </section>
+
+  <!-- 设置卡片 -->
+  <section class="card glass rise d4" style="margin-top:40px">
+    <div class="card-head"><h3>登录词达人账号</h3><span class="hint">登录有效</span></div>
+    <div class="card-body">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-pri">微信扫码登录</button>
+        <button class="btn btn-glass">从电脑微信取</button>
+        <button class="btn btn-gho">用上次的登录</button>
+      </div>
+      <div class="tabs" style="margin-top:20px">
+        <button class="tab on">登录凭证</button><button class="tab">答题模型</button><button class="tab">答题节奏</button>
+      </div>
+      <div class="grid2">
+        <div class="f wide"><label>登录凭证 USERTOKEN</label><input type="password" value="••••••••••••••••" readonly><small>扫码登录成功会自动填，不用管</small></div>
+        <div class="f"><label>ABC</label><input type="text" placeholder="一般留空"></div>
+        <div class="f"><label>AUTH_V</label><input type="text" placeholder="一般留空"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="toast show">登录有效 · 刘佳晨</div>
+
+<script>
+/* 鼠标光效：教程做法 —— 指针坐标写进 --x/--y，pointerleave 时重置回 50% */
+const SPOT='.spot';
+let _raf=0,_ev=null,_cur=null;
+function paint(){
+  _raf=0;
+  const e=_ev;if(!e||!e.target)return;
+  const el=e.target.closest?e.target.closest(SPOT):null;
+  if(_cur&&_cur!==el)_cur.classList.remove('lit');
+  _cur=el;
+  if(!el)return;
+  const r=el.getBoundingClientRect();
+  if(!r.width||!r.height)return;
+  el.style.setProperty('--x',(e.clientX-r.left).toFixed(1)+'px');
+  el.style.setProperty('--y',(e.clientY-r.top).toFixed(1)+'px');
+  el.classList.add('lit');
+}
+document.addEventListener('pointermove',e=>{_ev=e;if(!_raf)_raf=requestAnimationFrame(paint)},{passive:true});
+function fade(){if(_cur){_cur.classList.remove('lit');_cur=null}}
+document.addEventListener('pointerleave',fade);
+document.documentElement.addEventListener('mouseleave',fade);
+window.addEventListener('blur',fade);
+</script>
+</body>
+</html>
